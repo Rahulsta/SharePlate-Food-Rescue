@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharePlate | Food Rescue</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h2>🍲 SharePlate</h2>
+        <p class="subtitle">Share extra food of your plate with nearby NGOs in just a few clicks.</p>
+
+        <form id="foodDonationForm">
+            <div class="form-group">
+                <label for="foodTitle">Food Item / Event Name</label>
+                <input type="text" id="foodTitle" placeholder="e.g., Paneer Butter Masala & Roti" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="foodType">Type</label>
+                    <select id="foodType" required>
+                        <option value="veg">🟢 Veg</option>
+                        <option value="non-veg">🔴 Non-Veg</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="servings">Est. Servings (People)</label>
+                    <input type="number" id="servings" min="1" placeholder="e.g., 25" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="cookedTime">When was it cooked?</label>
+                <input type="datetime-local" id="cookedTime" required>
+            </div>
+
+            <div class="form-group">
+                <label for="foodImage">Upload Food Photo</label>
+                <input type="file" id="foodImage" accept="image/*" required>
+                <button type="button" id="aiCheckBtn" style="background-color: #8e44ad; color: white; margin-top: 5px;">✨ Analyze with Gemini AI</button>
+                <p id="aiResult" style="font-size: 0.9em; color: #2c3e50; font-weight: bold; margin-top: 5px;"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Pickup Location</label>
+                <button type="button" id="geoBtn" class="btn-secondary">📍 Get Current Location</button>
+                <p id="locationStatus" class="status-text">Location not captured yet.</p>
+                <input type="hidden" id="latitude">
+                <input type="hidden" id="longitude">
+            </div>
+
+            <button type="submit" class="btn-primary">Post Food Donation</button>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
